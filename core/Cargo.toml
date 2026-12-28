@@ -1,0 +1,19 @@
+[package]
+name = "fps_engine_core"
+version = "0.3.0"
+edition = "2021"
+authors = ["Elite Systems Architect"]
+description = "High-performance, deterministic FPS engine core with zero-allocation rollback, lag compensation, and wgpu debug rendering."
+
+[dependencies]
+bevy_ecs = { version = "0.13.0" }
+rapier3d = { version = "0.18.0", features = ["simd-stable", "serde-serialize"] }
+glam = { version = "0.24.2", features = ["bytemuck", "serde"] }
+bytemuck = { version = "1.14.0", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ggrs = "0.10"
+wgpu = "0.19.0"
+log = "0.4"
+# High-performance, non-cryptographic hashing for O(1) lookups
+rustc-hash = "1.1.0" 

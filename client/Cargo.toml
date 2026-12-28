@@ -1,0 +1,36 @@
+[package]
+name = "fps_client"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "fps_client"
+path = "src/lib.rs"
+
+[dependencies]
+fps_engine_core = { path = "../core" }
+# Runtime-side .fpsmesh reader only (no glTF/image feature in the client binary).
+fps_asset_pipeline = { path = "../tools/asset_pipeline", default-features = false }
+# `default-features = false` also strips Bevy's `multi-threaded` feature, which
+# silently falls back to the single-threaded schedule executor, a fake
+# single-threaded task pool, synchronous pipeline compilation and no pipelined
+# render thread. Re-enable it explicitly: it is what makes Bevy use every core.
+bevy = { version = "0.13.0", default-features = false, features = [
+    "multi-threaded",
+    "bevy_winit",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_gltf",
+    "bevy_ui",
+    "default_font",
+    "png",
+    "jpeg",
+    "ktx2",
+    "x11",
+    "tonemapping_luts",
+] }
+ggrs = "0.10"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

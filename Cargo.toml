@@ -1,0 +1,58 @@
+[workspace]
+members = [
+    "core",
+    "client",
+    "editor",
+    "game",
+    "tools/asset_pipeline"
+]
+resolver = "2"
+
+# Dev builds are the default way to run this project (`cargo run -p fps_game`).
+# An unoptimized engine is not playable: with Bevy/wgpu at opt-level 0 the
+# renderer's per-frame CPU work alone cost ~20 ms/frame (45-55 FPS at 720p on a
+# Ryzen 5 3600 + RX 6700), and unoptimized Rapier shape casts against the terrain
+# heightfield collapsed the fixed-timestep loop to 4 FPS.
+#
+# Our own crates stay lightly optimized (fast rebuilds, still debuggable);
+# dependencies get real optimization; the physics math gets full optimization.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+# Bevy's debug assertions add hot-path checks in ECS/render internals. Keep
+# them enabled for workspace crates only (the default `dev` profile applies
+# there); dependencies are trusted pre-built code.
+debug-assertions = false
+overflow-checks = false
+
+[profile.dev.package.rapier3d]
+opt-level = 3
+
+[profile.dev.package.parry3d]
+opt-level = 3
+
+[profile.dev.package.nalgebra]
+opt-level = 3
+
+[profile.dev.package.simba]
+opt-level = 3
+
+# Rollback bookkeeping and snapshot checksums run every tick.
+[profile.dev.package.ggrs]
+opt-level = 2
+
+# Production release profile: full optimization, thin LTO, minimal binary bloat.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+# Fast profiling/benchmark profile for local iteration without full LTO link time.
+[profile.dev-fast]
+inherits = "dev"
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
